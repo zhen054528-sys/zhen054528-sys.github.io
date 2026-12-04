@@ -1,4 +1,5 @@
 import {validateLessonState,gradeReading,carryLegacyAttempts} from './lesson-engine.js';
+import {playSpeech} from './audio.js';
 const $=selector=>document.querySelector(selector);
 const key='egc-lesson1-v1';let state={};let locked=false;let savedRaw=null;let saveFailure='';
 try {savedRaw=localStorage.getItem(key);state=validateLessonState(JSON.parse(savedRaw||'{}'));} catch {state={};locked=true;$('#feedback').textContent='原有课堂记录无法读取，已停止写入以避免覆盖。';$('#reading-feedback').textContent='原有课堂记录无法读取，已停止写入。';}
@@ -11,7 +12,7 @@ $('#practice').addEventListener('input',()=>{if(locked)return;$('#answers').hidd
 $('#practice').addEventListener('submit',e=>{e.preventDefault();if(locked||!save())return;if(!state.q1||!state.q2){$('#feedback').textContent='请先完成两道选择题，再检查。';return;}const attempt={kind:'sentence',version:1,at:new Date().toISOString(),q1:state.q1,q2:state.q2};if(save({submitted:true,practiceAttempts:[...carryLegacyAttempts(state),attempt]}))show();});
 $('#reading-practice').addEventListener('input',()=>{if(locked)return;$('#reading-answers').hidden=true;$('#reading-feedback').textContent='';save({readingSubmitted:false});});
 $('#reading-practice').addEventListener('submit',e=>{e.preventDefault();if(locked||!save())return;if(!state.word||!state.reading){$('#reading-feedback').textContent='请先完成两道选择题，再检查。';return;}const attempt={kind:'reading',version:1,at:new Date().toISOString(),word:state.word,reading:state.reading};if(save({readingSubmitted:true,practiceAttempts:[...carryLegacyAttempts(state),attempt]}))showReading();});
-function speak(text,rate,status){if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){status.textContent='设备不支持语音播放，可先阅读，周末再补听。';return;}try{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=rate;utterance.onerror=()=>{status.textContent='播放失败，可先阅读，周末再补听。';};speechSynthesis.speak(utterance);status.textContent='如果没有听到声音，可先阅读，周末再补听。';}catch{status.textContent='播放失败，可先阅读，周末再补听。';}}
+function speak(text,rate,status){playSpeech(text,rate,status,'播放失败，可先阅读，周末再补听。');}
 $('#play').onclick=()=>speak('I like music. I like books.',1,$('#audio-status'));$('#slow').onclick=()=>speak('I like music. I like books.',.7,$('#audio-status'));$('#words-play').onclick=()=>speak('book. school.',1,$('#words-status'));$('#words-slow').onclick=()=>speak('book. school.',.7,$('#words-status'));show();showReading();
 
 function showTimes(){const entries=state.timeEntries||[];const target=$('#time-history');target.textContent=entries.length?`最近一次：${entries.at(-1).reporter}登记 ${entries.at(-1).minutes} 分钟；共 ${entries.length} 条自报记录。`:'尚未登记用时。';$('#time-remove').hidden=!entries.length;}

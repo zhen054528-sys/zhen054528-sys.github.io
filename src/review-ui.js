@@ -1,4 +1,5 @@
 import {validateLessonState} from './lesson-engine.js';
+import {playSpeech} from './audio.js';
 import {validateBackup} from './backup.js';
 import {paperIds} from '../data/review.js';
 import {questions} from '../data/questions.js';
@@ -19,16 +20,7 @@ function persist(next){checkCurrent();validateReviewRecord(next);const raw=JSON.
 function pendingMessages(schedule){return schedule.filter(x=>x.status!=='due').map(x=>x.status==='exhausted'?`${x.point}：现有独立题已做完，更多题目待补充。`:`${x.point}：${x.dueAt?'下次可复测时间 '+x.dueAt.toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'复测时间待确认'}。`).map(x=>`<p>${safe(x)}</p>`).join('');}
 function playReviewAudio(q,rate){
  const status=document.getElementById(`audio-status-${q.id}`);
- if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
-  status.textContent='设备不支持语音播放；请选择跳过，听力仍待复测。';return;
- }
- try{
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(q.audio);utterance.lang='en-US';utterance.rate=rate;
-  utterance.onerror=()=>{status.textContent='播放失败；请选择跳过，听力仍待复测。';};
-  speechSynthesis.speak(utterance);
-  status.textContent='如果没有听到英语语音，请选择跳过。';
- }catch{status.textContent='播放失败；请选择跳过，听力仍待复测。';}
+ playSpeech(q.audio,rate,status,'播放失败；请选择跳过，听力仍待复测。');
 }
 function draw(){
  const schedule=reviewSchedule(record.feedback,diagnostic,questions,record.attempts,new Date(),lesson);
