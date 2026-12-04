@@ -24,5 +24,6 @@ export const explanations={
  'g-fill':'主语 I 后的 be 动词用 am：I am a student. 我是一名学生。',
  'g-fill-v2':'主语 We 后的 be 动词用 are：We are at school. 我们在学校。',
  'r-multi':'文中 has a dog and a cat 表示有狗和猫；The cat is white 表示猫是白色的。',
- 's-translate':'We 是我们，read books 是读书，at school 是在学校；只要意思完整，可以有不同译法。'
+ 's-translate':'We 是我们，read books 是读书，at school 是在学校；只要意思完整，可以有不同译法。',
+ 'r-judge':'文中 It is blue. 指自行车是蓝色的，因此“自行车是红色的”不对。'
 };

@@ -26,5 +26,6 @@ export const questions = [
 {id:'g-fill',skill:'语法',point:'be 动词',level:0,type:'short',prompt:'填一个词：I ___ a student.',answer:'am'},
 {id:'g-fill-v2',skill:'语法',point:'be 动词',level:0,type:'short',prompt:'填一个词：We ___ at school.（我们在学校。）',answer:'are'},
 {id:'r-multi',skill:'阅读',point:'信息定位',level:0,type:'multi',passage:'Ming has a dog and a cat. The dog is black. The cat is white.',prompt:'根据短文，选择所有正确的说法。',options:['Ming 有一只狗。','猫是黑色的。','猫是白色的。','Ming 没有猫。'],answer:[0,2]},
-{id:'s-translate',skill:'句子理解',point:'简单句翻译',level:0,type:'open',prompt:'请把 “We read books at school.” 翻译成中文。不会可以跳过。',example:'我们在学校读书。',rubric:'检查是否表达了“我们”“读书”和“在学校”；意思相同的其他说法也可以。'}
+{id:'s-translate',skill:'句子理解',point:'简单句翻译',level:0,type:'open',prompt:'请把 “We read books at school.” 翻译成中文。不会可以跳过。',example:'我们在学校读书。',rubric:'检查是否表达了“我们”“读书”和“在学校”；意思相同的其他说法也可以。'},
+{id:'r-judge',skill:'阅读',point:'信息定位',level:0,type:'judge',passage:'Mia has a bike. It is blue.',prompt:'判断：Mia 的自行车是红色的。',options:['对','错'],answer:1}
 ];

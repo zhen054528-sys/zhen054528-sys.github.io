@@ -29,7 +29,7 @@ export const knowledge=[
  {id:'L3-nonfinite',name:'非谓语动词与复杂句',level:'L3',prerequisites:['L2-sentence-parts'],skills:['语法','阅读'],questions:[],lessons:[]},
  {id:'L3-vocabulary',name:'高中核心词汇与阅读基础',level:'L3',prerequisites:['L2-collocations'],skills:['词汇','阅读'],questions:[],lessons:[]},
  {id:'L4-listening',name:'听力专项',level:'L4',prerequisites:['L0-phonics'],skills:['听力'],questions:['l01'],lessons:[]},
- {id:'L4-reading',name:'阅读与信息定位',level:'L4',prerequisites:['L0-expression'],skills:['阅读'],questions:['r01','r02','r-support','r-bridge','r-multi'],lessons:['week1']},
+ {id:'L4-reading',name:'阅读与信息定位',level:'L4',prerequisites:['L0-expression'],skills:['阅读'],questions:['r01','r02','r-support','r-bridge','r-multi','r-judge'],lessons:['week1']},
  {id:'L4-exam',name:'七选五、完形与语法填空',level:'L4',prerequisites:['L3-vocabulary'],skills:['阅读','语法'],questions:[],lessons:[]},
  {id:'L4-writing',name:'应用文与读后续写',level:'L4',prerequisites:['L0-expression'],skills:['写作'],questions:[],lessons:[]},
  {id:'L5-integration',name:'综合训练与考试策略',level:'L5',prerequisites:['L4-exam','L4-writing'],skills:['阅读','写作','听力'],questions:[],lessons:[]}
