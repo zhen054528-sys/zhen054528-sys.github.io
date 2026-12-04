@@ -1,0 +1,28 @@
+// 原创诊断解析；仅在独立摸底完成后展示。
+export const explanations={
+ v01:'book 是“书”；桌子是 table，水是 water，学校是 school。',
+ v02:'happy 是“高兴的”；可说 I am happy.（我很高兴。）',
+ v03:'careful 表示“小心的、细心的”，常用于提醒做事要注意。',
+ g01:'主语是 I 时，be 动词用 am：I am a student.（我是一名学生。）',
+ g02:'she 表示“她”；he 表示“他”，they 表示“他们/她们”，we 表示“我们”。',
+ g03:'every day 表示经常发生；主语 He 是第三人称单数，此处 go 变为 goes。',
+ s01:'I 是“我”，like 是“喜欢”，music 是“音乐”：我喜欢音乐。',
+ s02:'does not 表示否定，eat meat 是“吃肉”：她不吃肉。',
+ r01:'文中 He waters the flowers every morning. 表明他每天早上给花浇水。',
+ r02:'文中 a book about animals 表示“一本关于动物的书”。',
+ l01:'听力原文：This is a red bag.（这是一个红色的包。）red 表示红色。',
+ w01:'开放题允许多种表达。检查是否表达喜好、句意是否清楚；请自己或家长复核。',
+ 'v-support':'water 表示“水”；例句 I drink water. 意思是“我喝水”。',
+ 'v-bridge':'句中她会检查自己的作业，careful 在此表示“细心的”。',
+ 'g-support':'主语 She 后的 be 动词用 is：She is my friend.（她是我的朋友。）',
+ 'g-bridge':'Yesterday 表示昨天；此处用 go 的过去式 went。',
+ 's-support':'We 是“我们”，read 是“读”，books 是“书”：我们读书。',
+ 's-bridge':'because 引出原因：因为下雨，我待在家。',
+ 'r-support':'Its name is Max. 说明狗的名字是 Max。',
+ 'r-bridge':'It rained on Sunday, so Mei stayed home 表示周日下雨，因此 Mei 待在家。',
+ 'v-spell':'book 拼作 b-o-o-k，意思是书。',
+ 'g-fill':'主语 I 后的 be 动词用 am：I am a student. 我是一名学生。',
+ 'g-fill-v2':'主语 We 后的 be 动词用 are：We are at school. 我们在学校。',
+ 'r-multi':'文中 has a dog and a cat 表示有狗和猫；The cat is white 表示猫是白色的。',
+ 's-translate':'We 是我们，read books 是读书，at school 是在学校；只要意思完整，可以有不同译法。'
+};

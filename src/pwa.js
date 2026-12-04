@@ -1,0 +1,5 @@
+const notice=document.createElement('div');notice.className='network-notice';notice.setAttribute('role','status');notice.hidden=true;document.body.prepend(notice);
+let updateWaiting=false;let registrationFailed=false;
+function draw(){const parts=[];if(!navigator.onLine)parts.push('设备报告当前离线；已缓存的页面可尝试使用，语音可能不可用。');if(updateWaiting)parts.push('有新版本等待启用。保存当前工作后，关闭所有课堂页面再重新打开。');if(registrationFailed)parts.push('离线缓存暂不可用，请联网使用并定期备份。');notice.textContent=parts.join(' ');notice.hidden=!parts.length;}
+window.addEventListener('online',draw);window.addEventListener('offline',draw);draw();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/service-worker.js').then(reg=>{function check(){if(reg.waiting&&navigator.serviceWorker.controller){updateWaiting=true;draw();}}check();reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(worker)worker.addEventListener('statechange',check);});}).catch(()=>{registrationFailed=true;draw();});}else{registrationFailed=true;draw();}
