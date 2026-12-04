@@ -19,6 +19,7 @@ export function validateBackup(b,questions){
   for(const [id,r] of Object.entries(d.responses)){
    const q=questions.find(item=>item.id===id);
    if(!q||!isObject(r)||typeof r.skipped!=='boolean')throw Error('诊断答题记录无效。');
+   if(r.heard!==undefined&&typeof r.heard!=='boolean')throw Error('听力确认记录无效。');
    if(!r.skipped){if(!confidence.has(r.confidence))throw Error('答题信心标记无效。');if(!validAnswer(q,r.value))throw Error('答题内容无效。');}
   }
   for(const [id,r] of Object.entries(d.drafts||{})){
