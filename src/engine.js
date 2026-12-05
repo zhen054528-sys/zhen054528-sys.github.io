@@ -14,6 +14,11 @@ export function report(questions,responses){
 // 同一份摸底报告、周计划和手册应使用同一优先方向；相同错题数按能力列表顺序选择。
 export function primaryWeakness(questions,responses){return report(questions,responses).reduce((best,row)=>row.wrong>0&&(!best||row.wrong>best.wrong)?row:best,null);}
 export function recommendation(questions,responses){const weak=primaryWeakness(questions,responses);return weak?`建议先从「${weak.skill}」基础开始：本次有 ${weak.wrong} 项需要再看。`:'建议先学习基础词汇和简单句，再通过独立复测确认起点。';}
+export function lessonFocus(questions,responses){
+ const skill=primaryWeakness(questions,responses)?.skill;
+ const links={词汇:['vocabulary','先看词汇与词卡'],语法:['meaning','先看句子中的主语和动词'],句子理解:['meaning','先练习拆分简单句'],阅读:['reading','先练习从短文找依据'],听力:['listening','先听读短句'],写作:['practice-section','先练习写简单句']};
+ return skill&&links[skill]?{skill,anchor:links[skill][0],label:links[skill][1]}:null;
+}
 export function weeklyPlan(questions,responses){
  const weak=primaryWeakness(questions,responses)?.skill;
  const focus={词汇:'优先复习词卡，遮住释义回忆，再用例句检查。',语法:'优先看周二句子讲解，找出主语和动词。',句子理解:'优先拆分 I like …，先找谁，再找动作和对象。',阅读:'优先看周四短文，圈出回答问题的原句。',听力:'周末重新听短句；工作日只做纸面词句复习。',写作:'用 I like … 写一句，再按自查标准检查。'};

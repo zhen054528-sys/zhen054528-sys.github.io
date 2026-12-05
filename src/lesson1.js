@@ -1,6 +1,15 @@
 import {validateLessonState,gradeReading,carryLegacyAttempts} from './lesson-engine.js';
 import {playSpeech} from './audio.js';
+import {questions} from '/data/questions.js';
+import {validateBackup} from './backup.js';
+import {questionsForState} from './routing.js';
+import {lessonFocus} from './engine.js';
 const $=selector=>document.querySelector(selector);
+try {
+ const raw=localStorage.getItem('egc-diagnostic-v1');
+ if(raw){const diagnostic=JSON.parse(raw);validateBackup({format:'english-growth-classroom',version:1,records:{'egc-diagnostic-v1':diagnostic,'egc-lesson1-v1':null}},questions);
+  if(diagnostic.finished){const focus=lessonFocus(questionsForState(diagnostic,questions),diagnostic.responses);if(focus){const panel=document.createElement('section');panel.className='panel';const title=document.createElement('h2');title.textContent='根据摸底，建议先关注'+focus.skill;const note=document.createElement('p');note.textContent='这只是根据本次客观作答给出的学习顺序，不能判定掌握程度；其他内容也可以继续学习。';const link=document.createElement('a');link.href='#'+focus.anchor;link.textContent=focus.label;panel.append(title,note,link);$('#study-path').parentElement.before(panel);}}}
+}catch{/* 记录不可用时仍保留通用学习路线，不改写原记录。 */}
 const key='egc-lesson1-v1';let state={};let locked=false;let savedRaw=null;let saveFailure='';
 try {savedRaw=localStorage.getItem(key);state=validateLessonState(JSON.parse(savedRaw||'{}'));} catch {state={};locked=true;$('#feedback').textContent='原有课堂记录无法读取，已停止写入以避免覆盖。';$('#reading-feedback').textContent='原有课堂记录无法读取，已停止写入。';}
 for(const name of ['q1','q2','word','reading']){if(state[name]!==undefined){const input=document.querySelector(`input[name="${name}"][value="${state[name]}"]`);if(input)input.checked=true;}}
