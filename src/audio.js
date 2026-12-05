@@ -2,6 +2,10 @@
 export const recordings=Object.freeze({
  'I like music. I like books.':'/audio/lesson-sentence.mp3',
  'book. school.':'/audio/lesson-words.mp3',
+ 'father. sister. brother. parent. child. people. name. class. classroom. desk. chair.':'/audio/week1-review-1.mp3',
+ 'pen. pencil. bag. study. learn. write. speak. listen. look. see. go.':'/audio/week1-review-2.mp3',
+ 'come. make. play. eat. drink. walk. run. work. love. time. morning.':'/audio/week1-review-3.mp3',
+ 'evening. week. today. tomorrow. house. room. door. window. food. fruit. apple.':'/audio/week1-review-4.mp3',
  'friend. happy. like. read books. music. water. family. mother. teacher. student. home. good. help. day.':'/audio/week1-extra-words.mp3',
  'This is a red bag.':'/audio/diagnostic-l01.mp3',
  'I have a blue bag.':'/audio/review-l01.mp3',
