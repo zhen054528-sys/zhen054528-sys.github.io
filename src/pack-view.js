@@ -31,11 +31,11 @@ if(id){
   const answer=document.createElement('p');answer.textContent=`${p.supplement.id}：${p.supplement.answer} ${p.supplement.explanation}`;
   document.querySelector('.answer').append(answer);
   if(p.templateVersion>=3){
-   for(let i=0;i<5;i++){
+   for(let i=0;i<p.wordPlan.length;i++){
     const day=p.wordPlan[i],slot=document.querySelector(`#word-plan-${i}`);
     if(!slot)throw Error('词汇计划位置缺失。');
     const line=document.createElement('p');
-    line.textContent=`${day.date}：${p.templateVersion>=8?'本日复习词':'计划新词'} ${day.newWords.join('、')||'无'}；优先复习 ${day.reviewCore.join('、')||'无'}。${day.reviewExtra.length?'时间允许再复习：'+day.reviewExtra.join('、')+'。':''} 如复习词还没学过，先查词卡，不需补做所有遗漏。`;
+    line.textContent=`${day.date}：${p.templateVersion>=9&&i===6?'周日复习（不安排新词）':(p.templateVersion>=8?'本日词汇 ':'计划新词 ')+(day.newWords.join('、')||'无')}；优先复习 ${day.reviewCore.join('、')||'无'}。${day.reviewExtra.length?'时间允许再复习：'+day.reviewExtra.join('、')+'。':''} 如复习词还没学过，先查词卡，不需补做所有遗漏。`;
     slot.append(line);
    }
    const load=document.querySelector('#pack-load-status');if(load)load.remove();
@@ -48,4 +48,4 @@ if(id){
   error.setAttribute('role','alert');document.body.prepend(error);document.querySelector('button')?.setAttribute('disabled','');
  }
 }
-if(!id&&/^\/week1-v[345678]\.html$/.test(location.pathname))document.querySelector('button')?.setAttribute('disabled','');
+if(!id&&/^\/week1-v[3456789]\.html$/.test(location.pathname))document.querySelector('button')?.setAttribute('disabled','');

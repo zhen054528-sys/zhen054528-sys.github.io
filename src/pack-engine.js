@@ -1,4 +1,4 @@
-import {makeReviewPlan,nextMonday,validateWordPlan} from './word-plan.js';
+import {makeReviewPlan,makeSevenDayPlan,nextMonday,validateWordPlan} from './word-plan.js';
 import {primaryWeakness} from './engine.js';
 export const PACK_KEY='egc-paper-packs-v1';
 // 固定内容版本。生成后所有显示文本被复制进快照；修改课程时须增加版本并保留旧模板。
@@ -17,11 +17,11 @@ export function buildPack(questions,state,createdAt=new Date().toISOString(),id=
  if(!id)throw Error('无法生成唯一手册编号。');
  const row=primaryWeakness(questions,state.responses);
  const topic=row?.skill||'基础';const item=focus[topic]||focus.基础;
- const startMonday=options.startMonday??nextMonday(new Date(createdAt));const newPerDay=options.newPerDay??10;const wordPlan=makeReviewPlan(startMonday,newPerDay);
- return {id,templateVersion:8,createdAt,topic,startMonday,newPerDay,wordPlan,basis:row?`${row.skill}有 ${row.wrong} 道答错，优先关注；单次测试证据有限。`:'当前没有可确认的客观题错误，先从基础开始；未测或跳过的内容仍待检测。',supplement:{...item}};
+ const startMonday=options.startMonday??nextMonday(new Date(createdAt));const newPerDay=options.newPerDay??10;const days=options.days??5;if(![5,7].includes(days))throw Error('请选择五天或七天手册。');const wordPlan=days===7?makeSevenDayPlan(startMonday,newPerDay):makeReviewPlan(startMonday,newPerDay);
+ return {id,templateVersion:days===7?9:8,createdAt,topic,startMonday,newPerDay,wordPlan,basis:row?`${row.skill}有 ${row.wrong} 道答错，优先关注；单次测试证据有限。`:'当前没有可确认的客观题错误，先从基础开始；未测或跳过的内容仍待检测。',supplement:{...item}};
 }
 export function validatePacks(value){
  if(!Array.isArray(value)||value.length>50)throw Error('手册记录格式无效或超过 50 份。');const seen=new Set();
- for(const p of value){if(!p||typeof p!=='object'||typeof p.id!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(p.id)||seen.has(p.id)||![1,2,3,4,5,6,7,8].includes(p.templateVersion)||typeof p.createdAt!=='string'||Number.isNaN(Date.parse(p.createdAt))||typeof p.topic!=='string'||p.topic.length>30||typeof p.basis!=='string'||p.basis.length>300||!p.supplement||typeof p.supplement!=='object')throw Error('手册快照格式无效。');seen.add(p.id);for(const k of validFields)if(typeof p.supplement[k]!=='string'||!p.supplement[k].trim()||p.supplement[k].length>1000)throw Error('手册快照内容无效。');if(!/^W1-P-[A-Z]01$/.test(p.supplement.id)||!/^W1-[MTHWF][1-5]$/.test(p.supplement.replace)||(p.templateVersion>=4&&!v4ReplacementSlots.has(p.supplement.replace)))throw Error('手册题号无效。');if(p.templateVersion>=3)validateWordPlan(p);}
+ for(const p of value){if(!p||typeof p!=='object'||typeof p.id!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(p.id)||seen.has(p.id)||![1,2,3,4,5,6,7,8,9].includes(p.templateVersion)||typeof p.createdAt!=='string'||Number.isNaN(Date.parse(p.createdAt))||typeof p.topic!=='string'||p.topic.length>30||typeof p.basis!=='string'||p.basis.length>300||!p.supplement||typeof p.supplement!=='object')throw Error('手册快照格式无效。');seen.add(p.id);for(const k of validFields)if(typeof p.supplement[k]!=='string'||!p.supplement[k].trim()||p.supplement[k].length>1000)throw Error('手册快照内容无效。');if(!/^W1-P-[A-Z]01$/.test(p.supplement.id)||!/^W1-[MTHWF][1-5]$/.test(p.supplement.replace)||(p.templateVersion>=4&&!v4ReplacementSlots.has(p.supplement.replace)))throw Error('手册题号无效。');if(p.templateVersion>=3)validateWordPlan(p);}
  return value;
 }
