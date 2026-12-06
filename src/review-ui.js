@@ -4,14 +4,14 @@ import {validateBackup} from './backup.js';
 import {paperIds} from '../data/review.js';
 import {questions} from '../data/questions.js';
 import {REVIEW_KEY,reviewSchedule,reviewAttemptStatus,prepareReviewAttempts,validateReviewRecord} from './review-engine.js';
-const $=x=>document.querySelector(x), days=['周一','周二','周三','周四','周五'];
+const $=x=>document.querySelector(x), days=['周一','周二','周三','周四','周五','周六','周日'];
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let record={feedbackRecorded:false,feedback:{reporter:'学生',days:Array(5).fill('未登记'),problemIds:[],notes:'',updatedAt:new Date().toISOString()},attempts:[]};
+let record={feedbackRecorded:false,feedback:{reporter:'学生',days:Array(7).fill('未登记'),problemIds:[],notes:'',updatedAt:new Date().toISOString()},attempts:[]};
 let diagnostic={responses:{},finished:false};let lesson=null;let locked=false;let reviewRaw=null;let diagnosticRaw=null;let lessonRaw=null;
 try{const raw=localStorage.getItem(REVIEW_KEY);reviewRaw=raw;if(raw)record=validateReviewRecord(JSON.parse(raw));const d=localStorage.getItem('egc-diagnostic-v1');diagnosticRaw=d;if(d){diagnostic=JSON.parse(d);validateBackup({format:'english-growth-classroom',version:1,records:{'egc-diagnostic-v1':diagnostic,'egc-lesson1-v1':null}},questions);}const l=localStorage.getItem('egc-lesson1-v1');lessonRaw=l;if(l)lesson=validateLessonState(JSON.parse(l));}catch{locked=true;$('#feedback-status').textContent='无法读取或识别已有记录。为避免覆盖，请先备份并检查数据。';}
 const formFeedback=record.feedbackDraft||record.feedback;
 $('#reporter').value=formFeedback.reporter;
-$('#days').innerHTML=days.map((day,i)=>`<label>${day} <select name="day${i}">${['未登记','已完成','部分完成','未完成'].map(v=>`<option ${formFeedback.days[i]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('');
+$('#days').innerHTML=days.map((day,i)=>`<label>${day} <select name="day${i}">${['未登记','已完成','部分完成','未完成'].map(v=>`<option ${(formFeedback.days[i]??'未登记')===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('');
 $('#ids').innerHTML=Object.keys(paperIds).map(id=>`<label class="option"><input type="checkbox" name="problem" value="${id}" ${formFeedback.problemIds.includes(id)?'checked':''}> ${id} · ${paperIds[id]}</label>`).join('');
 $('#notes').value=formFeedback.notes;
 const changedMessage='学习记录已在其他页面改变，本页输入尚未保存。请先记下，再刷新页面重试。';

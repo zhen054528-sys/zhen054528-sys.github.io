@@ -63,7 +63,7 @@ export function selectedReview(feedback,diagnostic,questions,attempts=[],now=new
 export function validateReviewRecord(record){
  if(!record||typeof record!=='object'||Array.isArray(record)||!record.feedback||typeof record.feedback!=='object'||!Array.isArray(record.attempts))throw Error('纸质反馈记录无效。');
  if(record.feedbackRecorded!==undefined&&typeof record.feedbackRecorded!=='boolean')throw Error('纸质反馈登记状态无效。');
- const validFeedback=f=>f&&typeof f==='object'&&!Array.isArray(f)&&['学生','家长'].includes(f.reporter)&&Array.isArray(f.days)&&f.days.length===5&&f.days.every(v=>['未登记','已完成','未完成','部分完成'].includes(v))&&Array.isArray(f.problemIds)&&f.problemIds.every(id=>paperIds[id])&&new Set(f.problemIds).size===f.problemIds.length&&typeof f.notes==='string'&&f.notes.length<=2000&&typeof f.updatedAt==='string'&&!Number.isNaN(Date.parse(f.updatedAt));
+ const validFeedback=f=>f&&typeof f==='object'&&!Array.isArray(f)&&['学生','家长'].includes(f.reporter)&&Array.isArray(f.days)&&[5,7].includes(f.days.length)&&f.days.every(v=>['未登记','已完成','未完成','部分完成'].includes(v))&&Array.isArray(f.problemIds)&&f.problemIds.every(id=>paperIds[id])&&new Set(f.problemIds).size===f.problemIds.length&&typeof f.notes==='string'&&f.notes.length<=2000&&typeof f.updatedAt==='string'&&!Number.isNaN(Date.parse(f.updatedAt));
  if(!validFeedback(record.feedback)||(record.feedbackDraft!==undefined&&!validFeedback(record.feedbackDraft)))throw Error('纸质反馈内容或草稿无效。');
  if(record.drafts!==undefined){
   if(!record.drafts||typeof record.drafts!=='object'||Array.isArray(record.drafts)||Object.keys(record.drafts).length>reviewQuestions.length)throw Error('复测草稿格式无效。');

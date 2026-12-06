@@ -1,5 +1,5 @@
 const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const days=['周一','周二','周三','周四','周五'];
+const days=['周一','周二','周三','周四','周五','周六','周日'];
 const formatTime=value=>new Date(value).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 export function renderFamilyReport(result){
