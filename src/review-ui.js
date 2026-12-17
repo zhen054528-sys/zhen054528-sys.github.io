@@ -1,3 +1,4 @@
+import {guardRecordEvent} from './record-lock.js';
 import {validateLessonState} from './lesson-engine.js';
 import {playSpeech} from './audio.js';
 import {validateBackup} from './backup.js';
@@ -58,6 +59,7 @@ function draw(){
     $('#review-status').textContent='已作答的复测已保存。';history();
    }catch(error){$('#review-status').textContent=error.message===changedMessage?changedMessage:'保存失败，结果未确认写入。';}
   };
+  for(const event of ['oninput','onsubmit'])$('#quiz')[event]=guardRecordEvent($('#quiz')[event]);
  }
  history();
 }
@@ -67,4 +69,5 @@ const saveFeedbackDraft=()=>{if(locked)return;try{persist({...record,feedbackDra
 $('#feedback').oninput=saveFeedbackDraft;$('#feedback').onchange=saveFeedbackDraft;
 $('#feedback').onsubmit=e=>{e.preventDefault();if(locked)return;const feedback=readFeedback();try{persist({...record,feedbackDraft:undefined,feedback,feedbackRecorded:true});$('#feedback-status').textContent='反馈已保存；自报完成不会直接改变掌握状态。';draw();}catch(error){$('#feedback-status').textContent=error.message===changedMessage?changedMessage:'保存失败，请保留纸质记录后重试。';}};
 $('#clear').onclick=()=>{if(!window.confirm('将删除本浏览器的纸质反馈和复测记录。建议先下载备份，确定继续吗？'))return;try{checkCurrent();localStorage.removeItem(REVIEW_KEY);location.reload();}catch(error){$('#review-status').textContent=error.message===changedMessage?'学习记录已在其他页面改变，未删除。请刷新后重试。':'清除失败，请检查浏览器存储权限。';}};
+for(const [selector,events] of [['#feedback',['oninput','onchange','onsubmit']],['#clear',['onclick']]])for(const event of events)$(selector)[event]=guardRecordEvent($(selector)[event]);
 draw();
